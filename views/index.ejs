@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css">
+                <style>
+    .typing-footer {
+        width: 80%;
+        white-space: nowrap;
+        overflow: hidden;
+        border-right: 2px solid #777;
+        animation: typing 3s steps(30, end), blink .75s step-end infinite;
+        font-family: 'Playfair Display', serif;
+        /* font-family: monospace; */
+        font-size: 19px;
+        /* text-align: center; */
+        /* margin-top: 50px; */
+        color: #777;
+    }
+
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+
+    @keyframes blink {
+        from, to { border-color: transparent }
+        50% { border-color: #777 }
+    }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <header class="typing-footer">
+           ✨ Designed & Developed by <strong>Aakil</strong> | <a href="https://github.com/soonaakil" target="_blank">GitHub</a> ✨
+        </header>
+
+<h1>NodeJS URL SHORTENER</h1>
+        <form action="/short" method="POST">
+            <% if (!shortUrl) { %>
+            <label for="longUrl">Enter Long URL:</label>
+            <input type="text" id="longUrl" name="longUrl" required>
+                <div class="btn">
+                    <button type="submit" id="myButton" class="gradient-button">Shorten</button>
+                </div>
+            <% } %>
+        </form>
+        <% if(shortUrl) {%>
+      <h3>🎉 Success! Your short URL is ready :</h3>
+      <div class="url-design">
+        <p>Short URL</p>
+        <a href="<%= shortUrl %>" id="shortUrl" target="_blank">
+          <%= shortUrl %>
+        </a>
+        <div class="btn-group">
+          <span id="copyBtn"><i class="fa-regular fa-copy icon"></i></span>
+          <!-- Button with Font Awesome icon -->
+          <a href="/" class="home-button"> <i class="fas fa-home"></i></a>
+        </div>
+      </div>
+        <%}%>
+    </div>
+    <script>
+      const copyBtn = document.getElementById("copyBtn");
+      const shortUrl = document.getElementById("shortUrl").textContent;
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(shortUrl);
+          copyBtn.querySelector(".icon").className = "fa-solid fa-check icon";
+          setTimeout(() => {
+            copyBtn.querySelector(".icon").className =
+              "fa-regular fa-copy icon";
+          }, 2000);
+        } catch (err) {
+          console.error("Failed to copy: ", err);
+        }
+      });
+    </script>
+
+</body>
+</html>
